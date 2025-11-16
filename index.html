@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Firebase Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">My Firebase Store</h1>
+      <nav class="space-x-4">
+        <a href="admin.html" class="text-sm text-blue-600">Admin</a>
+        <a id="cartBtn" href="#" class="text-sm">Cart (<span id="cartCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+    <section>
+      <h2 class="text-xl font-semibold mb-4">Products</h2>
+      <div id="products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="checkoutSection" class="mt-10 hidden">
+      <h2 class="text-xl font-semibold mb-4">Checkout</h2>
+      <form id="orderForm" class="bg-white p-6 rounded shadow">
+        <div class="mb-4">
+          <label class="block text-sm">Name</label>
+          <input id="name" required class="w-full border p-2 rounded" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm">Phone / Contact</label>
+          <input id="contact" required class="w-full border p-2 rounded" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm">Address</label>
+          <textarea id="address" required class="w-full border p-2 rounded"></textarea>
+        </div>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">Place Order</button>
+      </form>
+    </section>
+  </main>
+
+  <template id="productTpl">
+    <div class="bg-white p-4 rounded shadow flex flex-col">
+      <img class="product-image h-48 w-full object-cover rounded mb-3" src="" alt="product image">
+      <h3 class="product-title font-semibold"></h3>
+      <p class="product-price mt-2 font-bold"></p>
+      <div class="mt-auto pt-4 flex justify-between items-center">
+        <button class="addBtn bg-green-600 text-white px-3 py-1 rounded">Add to cart</button>
+        <button class="buyBtn bg-blue-600 text-white px-3 py-1 rounded">Buy</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+
+  <script src="firebase-config.js"></script>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

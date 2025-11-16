@@ -1,0 +1,25 @@
+// Recommended Firestore rules (replace with your project's needs)
+// Stores: products, orders, admins
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow anyone to read products and create orders
+    match /products/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /orders/{docId} {
+      allow create: if true; // customers place orders
+      allow read, update, delete: if isAdmin();
+    }
+    match /admins/{docId} {
+      allow read: if isAdmin();
+      allow create: if request.auth != null && request.auth.uid == docId; // allow self-registration (optional)
+      allow write: if isAdmin();
+    }
+    // helper
+    function isAdmin(){
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+  }
+}
